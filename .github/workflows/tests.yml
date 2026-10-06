@@ -13,8 +13,8 @@ permissions:
   contents: read
 
 # An allowlist: a push, a manual dispatch, or a PR from a branch of this repo runs
-# on tart-ci, the on-demand Tart VM runner on the maintainer's Mac (Xcode 26.5,
-# macOS Tahoe). Anything else — a fork's PR, a PR whose head repo was deleted
+# on tart-ci, the on-demand Tart VM runner on the maintainer's Mac (Xcode 27,
+# macOS 27). Anything else — a fork's PR, a PR whose head repo was deleted
 # (null), any event added later — goes to the hosted runner, because
 # tart-ci-demand never boots a VM for a fork job. The PR test compares the head
 # repo's identity rather than its `fork` flag.
