@@ -1,0 +1,4 @@
+# Retired (2026-12-16): owl runs none of its suites, and the Mac's dependency scan looks
+# up none of its dependencies (owl's spec §4, "Retired"). Remove the line to bring the
+# repo back.
+retired = true
