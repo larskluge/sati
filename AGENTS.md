@@ -15,7 +15,7 @@ make install     # builds and copies Sati.app to /Applications
 
 Xcode project at `Sati/Sati.xcodeproj`. Multi-platform (macOS + iOS + watchOS) with macOS as the primary target. Uses `PBXFileSystemSynchronizedRootGroup` — new files added to `Sati/Sati/` or `Sati/SatiWatch/` are automatically included in their respective targets.
 
-Targets: macOS 15.0+ / iOS 18.0+ (arm64), Swift 5. Bundle ID: `com.sati.Sati`. watchOS 11.0+ target `SatiWatch` with bundle ID `com.sati.Sati.watchkitapp`. Test targets: `SatiTests` (macOS/iOS, hosted in Sati.app) and `SatiWatchTests` (watchOS, hosted in SatiWatch.app).
+Targets: macOS 15.0+ / iOS 27.0+ (arm64), Swift 5. Bundle ID: `com.sati.Sati`. watchOS 11.0+ target `SatiWatch` with bundle ID `com.sati.Sati.watchkitapp`. Test targets: `SatiTests` (macOS/iOS, hosted in Sati.app) and `SatiWatchTests` (watchOS, hosted in SatiWatch.app).
 
 Concurrency: project sets `SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor` and `SWIFT_APPROACHABLE_CONCURRENCY = YES`. All types are implicitly `@MainActor`. Protocol delegate callbacks (e.g. `UNUserNotificationCenterDelegate`) need `nonisolated` markers. `SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES` means transitive imports don't count — always import modules explicitly (e.g. `import Combine` for `@Published`).
 
@@ -84,10 +84,10 @@ No system notifications on watchOS. Uses `WKExtendedRuntimeSession` (mindfulness
 xcodebuild test -project Sati/Sati.xcodeproj -scheme Sati -destination 'platform=macOS' -only-testing:SatiTests
 
 # iOS (simulator)
-xcodebuild test -project Sati/Sati.xcodeproj -scheme Sati -destination 'platform=iOS Simulator,name=iPhone 17 Pro' -only-testing:SatiTests
+xcodebuild test -project Sati/Sati.xcodeproj -scheme Sati -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=latest' -only-testing:SatiTests
 
 # watchOS (simulator)
-xcodebuild test -project Sati/Sati.xcodeproj -scheme SatiWatch -destination 'platform=watchOS Simulator,name=Apple Watch Series 11 (46mm)' -only-testing:SatiWatchTests
+xcodebuild test -project Sati/Sati.xcodeproj -scheme SatiWatch -destination 'platform=watchOS Simulator,name=Apple Watch Series 12 (46mm),OS=latest' -only-testing:SatiWatchTests
 ```
 
 **`SatiTests`** (macOS/iOS, hosted in Sati.app) — `TopicRotationTests`, `SyncPayloadTests`, `SyncFormattingTests`, `WatchContextCoderTests`, `TopicManagerTests`, `ReminderManagerTests`, `ForcedBreakManagerTests`. **`SatiWatchTests`** (watchOS, hosted in SatiWatch.app) — `WatchTopicStoreTests`, `WatchTopicRotationTests`, `WatchContextCoderWatchTests`.

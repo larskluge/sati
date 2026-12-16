@@ -10,16 +10,15 @@
 # such device fails here, naming what it looked for, rather than handing
 # xcodebuild an empty destination.
 #
-# The SDK cap matters on the hosted runner: its default Xcode (16.x, iOS 18 SDK)
-# sits beside Xcode 26 installs whose 26.x runtimes CoreSimulator also lists, and
-# xcodebuild cannot run on a runtime newer than its SDK ("Unable to find a
-# destination matching").
+# The SDK cap matters on the hosted runner: its default Xcode sits beside newer
+# Xcode installs whose runtimes CoreSimulator also lists, and xcodebuild cannot
+# run on a runtime newer than its SDK ("Unable to find a destination matching").
 #
 # Device names are not hard-coded because they differ by image: the tart-ci
 # golden image has an iPhone 17 Pro that has already done its first boot and
 # whatever Apple Watch model its watchOS runtime supports, while the hosted
-# runner that fork PRs use carries an older Xcode's set. Selecting by UDID also
-# keeps xcodebuild from resolving a name that exists on several runtimes.
+# runner that fork PRs use carries its own Xcode's default set. Selecting by UDID
+# also keeps xcodebuild from resolving a name that exists on several runtimes.
 set -euo pipefail
 
 [ $# -ge 2 ] || { echo "usage: pick-simulator <platform> <name-regex> [preferred-name]" >&2; exit 2; }

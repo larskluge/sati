@@ -15,7 +15,7 @@ permissions:
 # An allowlist: a push, a manual dispatch, or a PR from a branch of this repo runs
 # on tart-ci, the on-demand Tart VM runner on the maintainer's Mac (Xcode 27,
 # macOS 27). Anything else — a fork's PR, a PR whose head repo was deleted
-# (null), any event added later — goes to the hosted runner, because
+# (null), any event added later — goes to GitHub's hosted Xcode 27 runner, because
 # tart-ci-demand never boots a VM for a fork job. The PR test compares the head
 # repo's identity rather than its `fork` flag.
 #
@@ -28,7 +28,7 @@ permissions:
 jobs:
   test-macos:
     name: macOS Tests
-    runs-on: &runner ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)) && fromJSON('["self-hosted","macOS","arm64","tart"]') || fromJSON('["macos-15"]') }}
+    runs-on: &runner ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)) && fromJSON('["self-hosted","macOS","arm64","tart"]') || fromJSON('["xcode-27"]') }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -57,7 +57,8 @@ jobs:
           persist-credentials: false
       - name: Run SatiTests on iOS Simulator
         run: |
-          # Prefers the tart-ci image's iPhone 17 Pro, which has done its first boot.
+          # The newest iOS runtime the SDK can run, on its iPhone 17 Pro if it has one
+          # (the tart-ci image's has done its first boot).
           DEVICE_ID=$(scripts/ci/pick-simulator iOS iPhone "iPhone 17 Pro")
           xcodebuild test \
             -project Sati/Sati.xcodeproj \

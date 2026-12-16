@@ -2,7 +2,7 @@
 
 A mindfulness reminder app for macOS, iOS, and watchOS. Periodic notifications with rotating mindfulness phrases and a singing bowl sound on macOS/iOS; haptic reminders on Apple Watch.
 
-![macOS 15+](https://img.shields.io/badge/macOS-15%2B-blue) ![iOS 18+](https://img.shields.io/badge/iOS-18%2B-blue) ![watchOS 11+](https://img.shields.io/badge/watchOS-11%2B-blue)
+![macOS 15+](https://img.shields.io/badge/macOS-15%2B-blue) ![iOS 27+](https://img.shields.io/badge/iOS-27%2B-blue) ![watchOS 11+](https://img.shields.io/badge/watchOS-11%2B-blue)
 
 ## Features
 
@@ -23,7 +23,7 @@ A mindfulness reminder app for macOS, iOS, and watchOS. Periodic notifications w
 
 ## Build & Install
 
-Requires Xcode. macOS 15+ / iOS 18+ / watchOS 11+.
+Requires Xcode 27+. macOS 15+ / iOS 27+ / watchOS 11+.
 
 ```bash
 make             # build and register with LaunchServices
@@ -96,10 +96,10 @@ Sati/SatiWatchTests/     # Unit tests (watchOS)
 xcodebuild test -project Sati/Sati.xcodeproj -scheme Sati -destination 'platform=macOS' -only-testing:SatiTests
 
 # iOS (simulator)
-xcodebuild test -project Sati/Sati.xcodeproj -scheme Sati -destination 'platform=iOS Simulator,name=iPhone 17 Pro' -only-testing:SatiTests
+xcodebuild test -project Sati/Sati.xcodeproj -scheme Sati -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=latest' -only-testing:SatiTests
 
 # watchOS (simulator)
-xcodebuild test -project Sati/Sati.xcodeproj -scheme SatiWatch -destination 'platform=watchOS Simulator,name=Apple Watch Series 11 (46mm)' -only-testing:SatiWatchTests
+xcodebuild test -project Sati/Sati.xcodeproj -scheme SatiWatch -destination 'platform=watchOS Simulator,name=Apple Watch Series 12 (46mm),OS=latest' -only-testing:SatiWatchTests
 ```
 
 Tests cover the extracted sync logic: `TopicRotation`, `SyncPayload`, `WatchContextCoder`, `TopicManager`, and `WatchTopicStore`. CI runs on GitHub Actions across all three platforms.
